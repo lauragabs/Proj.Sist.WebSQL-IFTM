@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Listar Transações</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <th:block th:replace="fragments/header :: header"></th:block>
+    
+    <main>
+        <h1>Listar Transações</h1>
+        <div th:if="${error}" th:text="${error}" class="error-message"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Valor</th>
+                    <th>Descrição</th>
+                    <th>Tipo</th>
+                    <th>Pessoa</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="transacao : ${transacoes}">
+                    <td th:text="${transacao.id}">ID</td>
+                    <td th:text="${transacao.valor}">Valor</td>
+                    <td th:text="${transacao.descricao}">Descrição</td>
+                    <td th:text="${transacao.tipo}">Tipo</td>
+                    <td th:text="${transacao.pessoa.nome}">Pessoa</td>
+                    <td>
+                        <form th:action="@{/transacao/deletar(id=${transacao.id})}" method="post">
+                            <input type="hidden" name="_method" value="delete"/>
+                            <button type="submit">Deletar</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    
+    <th:block th:replace="fragments/footer :: footer"></th:block>
+</body>
+</html>

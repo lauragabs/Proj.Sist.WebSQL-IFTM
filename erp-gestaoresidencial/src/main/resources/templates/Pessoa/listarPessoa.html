@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Listar Pessoas</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <th:block th:replace="fragments/header :: header"></th:block>
+    
+    <main>
+        <h1>Listar Pessoas</h1>
+        <div th:if="${error}" th:text="${error}" class="error-message"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Idade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="pessoa : ${pessoas}">
+                    <td th:text="${pessoa.id}">ID</td>
+                    <td th:text="${pessoa.nome}">Nome</td>
+                    <td th:text="${pessoa.idade}">Idade</td>
+                    <td>
+                        <form th:action="@{/pessoas/deletar(id=${pessoa.id})}" method="post">
+                            <input type="hidden" name="_method" value="delete"/>
+                            <button type="submit">Deletar</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    
+    <th:block th:replace="fragments/footer :: footer"></th:block>
+</body>
+</html>

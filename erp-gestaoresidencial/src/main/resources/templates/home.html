@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <th:block th:replace="fragments/header :: header"></th:block>
+    
+    <main>
+        <div>
+            <h1>Bem-vindo ao Sistema de Gestão Financeira Residencial</h1>
+            <p>Use o menu acima para navegar pelo sistema.</p>
+        </div>
+    </main>
+    
+    <th:block th:replace="fragments/footer :: footer"></th:block>
+</body>
+</html>

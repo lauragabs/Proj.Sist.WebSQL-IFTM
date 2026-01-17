@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Listar Totais</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <th:block th:replace="fragments/header :: header"></th:block>
+    
+    <main>
+        <h1>Listar Totais por Pessoa</h1>
+        <div th:if="${error}" th:text="${error}" class="error-message"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Total Receitas</th>
+                    <th>Total Despesas</th>
+                    <th>Saldo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="pessoa : ${pessoas}">
+                    <td th:text="${pessoa.id}">ID</td>
+                    <td th:text="${pessoa.nome}">Nome</td>
+                    <td th:text="${totalReceitasPorPessoa[pessoa.id]}">Total Receitas</td>
+                    <td th:text="${totalDespesasPorPessoa[pessoa.id]}">Total Despesas</td>
+                    <td th:text="${saldoPorPessoa[pessoa.id]}">Saldo</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h1>Calcular Total Geral</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Total Receitas</th>
+                    <th>Total Despesas</th>
+                    <th>Saldo Geral</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td th:text="${totalReceitas}">Total Receitas</td>
+                    <td th:text="${totalDespesas}">Total Despesas</td>
+                    <td th:text="${saldoGeral}">Saldo Geral</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    
+    <th:block th:replace="fragments/footer :: footer"></th:block>
+</body>
+</html>
